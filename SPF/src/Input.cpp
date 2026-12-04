@@ -609,6 +609,16 @@ namespace SPF
 				SDL_RumbleGamepad(InputData.Controller, (uint16_t)(lowIntensity * 65535.0f), (uint16_t)(highIntensity * 65535.0f), (uint32_t)(duration * 1000.0f));
 			}
 		}
+
+		static const char* GetKeyName(SPF::Key key)
+		{
+			int pseudoScanCode = TranslateKey(key);
+			if (pseudoScanCode >= SDL_SCANCODE_COUNT)
+				return "";
+
+			SDL_Keycode keyCode = SDL_GetKeyFromScancode((SDL_Scancode)pseudoScanCode, SDL_KMOD_NONE, false);
+			return SDL_GetKeyName(keyCode);
+		}
 	}
 }
 
@@ -732,5 +742,10 @@ extern "C"
 	DLLExport int SPF_LocalizeKey(int key)
 	{
 		return (int)SPF::Input::LocalizeKey((SPF::Key)key);
+	}
+
+	DLLExport const char* SPF_GetKeyName(int key)
+	{
+		return SPF::Input::GetKeyName((SPF::Key)key);
 	}
 }
